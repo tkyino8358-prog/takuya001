@@ -1,9 +1,13 @@
 name: Instagram自動投稿(ピコ)
 
 on:
-  schedule:
-    # 日本時間の 月・木・土 21:00 (UTCでは 12:00)
-    - cron: "0 12 * * 1,4,6"
+  # 投稿の時刻は cron-job.org の予約「pico-post」で管理する(月・木・土 21:00)。
+  # GitHub の予約は何時間も遅れるため、2026-12-07 に停止した(両方動かすと二重投稿になる)。
+  # cron-job.org は下の workflow_dispatch を dry_run=false で呼び出す。
+  # 元に戻すときは、cron-job.org の予約を無効にしてから、次の3行の「#」を外す。
+  # schedule:
+  #   # 日本時間の 月・木・土 21:00 (UTCでは 12:00)
+  #   - cron: "0 12 * * 1,4,6"
   workflow_dispatch:
     inputs:
       dry_run:
