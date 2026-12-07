@@ -13,3 +13,4 @@ pico28.jpg
 pico22.jpg
 pico24.jpg
 pico19.jpg
+pico07.jpg
