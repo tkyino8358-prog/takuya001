@@ -1,9 +1,13 @@
 name: Instagram自動投稿
 
 on:
-  schedule:
-    # 日本時間の 月・水・金 21:30 (UTCでは 12:30)
-    - cron: "30 12 * * 1,3,5"
+  # 投稿の時刻は cron-job.org の予約「green-post」で管理する(月・水・金 21:30)。
+  # GitHub の予約は何時間も遅れるため、2026-12-07 に停止した(両方動かすと二重投稿になる)。
+  # cron-job.org は下の workflow_dispatch を dry_run=false で呼び出す。
+  # 元に戻すときは、cron-job.org の予約を無効にしてから、次の3行の「#」を外す。
+  # schedule:
+  #   # 日本時間の 月・水・金 21:30 (UTCでは 12:30)
+  #   - cron: "30 12 * * 1,3,5"
   workflow_dispatch:
     inputs:
       dry_run:
