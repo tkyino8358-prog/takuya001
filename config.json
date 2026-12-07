@@ -2,6 +2,8 @@
   "model": "claude-sonnet-5-5",
   "footer": "学習塾グリーンエイジ 高崎中居校",
   "size": [1080, 1350],
+  "design": "dads",
+  "key_color": "#115a36",
   "reel_weekdays": [0, 1, 2, 3, 4, 5, 6],
   "reel_overlay": [0.15, 0.0],
   "overlay_top": 0.15,

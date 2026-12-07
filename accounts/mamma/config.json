@@ -3,6 +3,8 @@
   "footer": "マンマチャオ貝沢町店",
   "closing": "ぜひお気軽にお立ち寄りください",
   "size": [1080, 1350],
+  "design": "dads",
+  "key_color": "#197a4b",
   "gradient": ["#14532D", "#16A34A"],
   "use_themes": true,
   "alternate": true,

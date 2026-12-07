@@ -24,6 +24,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 import cards  # 型(テンプレート)から画像を描く。config.json に "image_mode": "cards" があるアカウント用
+import dads  # デジタル庁デザインシステムの画像。config.json に "design": "dads" があるアカウント用
 
 ROOT = Path(__file__).resolve().parent.parent
 ACCOUNT = sys.argv[2] if len(sys.argv) > 2 else "green"
@@ -220,6 +221,8 @@ def hex_to_rgb(code):
 
 
 def find_font_path():
+    if CONFIG.get("font"):  # 書体を指定したアカウント(ピコは Zen Maru Gothic)
+        return str(ROOT / CONFIG["font"])
     candidates = []
     try:
         out = subprocess.run(
@@ -304,9 +307,15 @@ def make_image(headline, subtext, out_path, size=None, photo=None, top_frac=0.07
     """size を省くと config.json の大きさ。photo は背景の写真(なければ色のグラデーション)。
     top_frac は文字を置き始める高さ(画面の上から何割か)、foot_bottom は店舗名の下の余白。
     overlay は暗い膜の濃さ (上, 下)、shadow を True にすると文字に影を付ける(省くと config.json の text_shadow)。"""
+    width, height = size or CONFIG["size"]
+    if CONFIG.get("design") == "dads":
+        if photo:
+            print(f"背景の写真: {photo.name}")
+        dads.render(headline, subtext, out_path, (width, height), CONFIG["key_color"], CONFIG.get("footer", ""),
+                    photo=photo, top=max(48, int(height * (top_frac - 0.035))), foot_bottom=foot_bottom)
+        return
     if shadow is None:
         shadow = CONFIG.get("text_shadow", False)
-    width, height = size or CONFIG["size"]
     margin = 90
     font_path = find_font_path()
 

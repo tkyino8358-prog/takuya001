@@ -3,6 +3,7 @@
   "footer": ["そろばん塾ピコ 高崎中居校", "そろばん塾ピコ 藤岡インター校"],
   "closing": "ご相談・体験のお問い合わせは、お気軽にどうぞ",
   "size": [1080, 1350],
+  "font": "fonts/ZenMaruGothic-Bold.ttf",
   "gradient": ["#B45309", "#F59E0B"],
   "use_themes": true,
   "alternate": false,
