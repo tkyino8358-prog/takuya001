@@ -7,7 +7,7 @@
   "key_color": "#197a4b",
   "gradient": ["#14532D", "#16A34A"],
   "use_themes": true,
-  "alternate": true,
+  "alternate": false,
   "google_post": true,
   "reel_weekdays": [0, 1, 2, 3, 4, 5, 6],
   "overlay_top": 0.65,
