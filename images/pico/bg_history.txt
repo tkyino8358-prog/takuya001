@@ -16,3 +16,4 @@ pico19.jpg
 pico07.jpg
 pico13.jpg
 pico04.jpg
+pico06.jpg
