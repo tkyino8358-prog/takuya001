@@ -147,7 +147,19 @@ image は、次の3つのどれかの形にする。投稿の内容に合う型�
 """
 
 
-def ask_claude(memo=None, theme=None):
+def ask_claude(memo=None, theme=None, tries=3):
+    """AIの返事が読み取れなかったときは、最大 tries 回までやり直す(たまに返事の形が崩れるため)。"""
+    for attempt in range(1, tries + 1):
+        try:
+            return _ask_claude_once(memo=memo, theme=theme)
+        except (json.JSONDecodeError, SystemExit) as e:
+            if attempt == tries:
+                raise
+            print(f"[やり直し] AIの返事がうまく読めませんでした({attempt}/{tries}回目): {str(e)[:200]}")
+            time.sleep(5)
+
+
+def _ask_claude_once(memo=None, theme=None):
     profile = PROFILE.read_text(encoding="utf-8")
     closing = CONFIG.get("closing", "ご相談はお気軽にどうぞ")
     if memo:
